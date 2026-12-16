@@ -1,0 +1,445 @@
+/* =====================================================
+   app.css : dashboard, tugas, jadwal, kalender
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F6F3FF;
+    color: #1B2A4A;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 230px;
+    flex: none;
+    background-color: #1B2A4A;
+    padding: 26px 18px;
+}
+
+.merek-samping {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-bottom: 30px;
+    padding: 0 8px;
+}
+
+.merek-samping .t {
+    color: #64B5F6;
+}
+
+.merek-samping .k {
+    color: #B39DFF;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 11px 16px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    color: #C9D3E8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar nav a.aktif {
+    background-color: #7C4DFF;
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== Konten ===== */
+.konten {
+    flex: 1;
+    padding: 28px;
+    min-width: 0;
+}
+
+/* Judul halaman: teks di kiri, logo di kanan */
+.judul-halaman {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.judul-halaman h1 {
+    font-size: 28px;
+    line-height: 36px;
+}
+
+.logo-kanan {
+    height: 36px;
+}
+
+.sub {
+    font-size: 13px;
+    color: #6B7A99;
+    margin-top: 2px;
+}
+
+/* ===== Kartu ===== */
+.card {
+    background-color: white;
+    border-radius: 24px;
+    padding: 22px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.mt {
+    margin-top: 16px;
+}
+
+/* Warna kartu */
+.s-biru      { background-color: #2196F3; color: white; }
+.s-ungu      { background-color: #7C4DFF; color: white; }
+.s-hijau     { background-color: #E8F5E9; color: #1B2A4A; }
+.s-navy      { background-color: #1B2A4A; color: white; }
+.s-ungu-muda { background-color: #E8DFFF; color: #1B2A4A; }
+
+/* ===== Statistik ===== */
+.statistik {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 2fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.ikon {
+    font-size: 26px;
+}
+
+.statistik p {
+    font-size: 14px;
+    margin: 8px 0 4px;
+}
+
+.statistik h2 {
+    font-size: 26px;
+}
+
+/* ===== Bagian bawah dashboard ===== */
+.grid-bawah {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+}
+
+.kolom-kanan {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.judul-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.judul-card a {
+    font-size: 13px;
+    color: #7C4DFF;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+/* ===== Tabel ===== */
+.tabel-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 9px 10px;
+}
+
+th {
+    color: #6B7A99;
+}
+
+/* ===== Badge (label warna) ===== */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.merah {
+    background-color: #FFCDD2;
+    color: #C62828;
+}
+
+.kuning {
+    background-color: #FFF9C4;
+    color: #F57F17;
+}
+
+.hijau {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+}
+
+/* ===== Warna baris tabel ===== */
+.baris-merah td  { background-color: #FFCDD2; }
+.baris-kuning td { background-color: #FFF9C4; }
+.baris-hijau td  { background-color: #E8F5E9; }
+.baris-ungu td   { background-color: #F1ECFF; }
+
+.baris-abu td {
+    background-color: #EEEEEE;
+    color: #888;
+}
+
+/* Garis putih tipis antar baris, ujung kiri dan kanan dibulatkan */
+.baris-merah td,
+.baris-kuning td,
+.baris-hijau td,
+.baris-ungu td,
+.baris-abu td {
+    border-bottom: 3px solid white;
+}
+
+.baris-merah td:first-child,
+.baris-kuning td:first-child,
+.baris-hijau td:first-child,
+.baris-ungu td:first-child,
+.baris-abu td:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.baris-merah td:last-child,
+.baris-kuning td:last-child,
+.baris-hijau td:last-child,
+.baris-ungu td:last-child,
+.baris-abu td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Keterangan warna di atas tabel */
+.keterangan {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+.kotak {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin: 0 4px 0 12px;
+    vertical-align: middle;
+}
+
+.kotak:first-child {
+    margin-left: 0;
+}
+
+.kotak.abu {
+    background-color: #EEEEEE;
+}
+
+/* ===== Jadwal hari ini ===== */
+.jadwal {
+    background-color: white;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.jam {
+    font-size: 13px;
+    font-weight: bold;
+    color: #5E35B1;
+}
+
+.matkul {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ruang {
+    font-size: 13px;
+    color: #7C4DFF;
+}
+
+.kosong {
+    font-size: 13px;
+    color: #6B7A99;
+}
+
+/* ===== Kalender mingguan (dashboard) ===== */
+.minggu {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    font-size: 12px;
+}
+
+.minggu div {
+    padding: 6px 8px;
+    border-radius: 10px;
+}
+
+.minggu .hari-ini {
+    background-color: #7C4DFF;
+    color: white;
+}
+
+/* ===== Form tambah (tugas & jadwal) ===== */
+.form-tambah {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.form-tambah input,
+.form-tambah select {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.form-tambah button {
+    background-color: #1B2A4A;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-tambah button:hover {
+    background-color: #0F1A33;
+}
+
+.btn-kecil {
+    display: inline-block;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-kecil:hover {
+    background-color: #0D47A1;
+}
+
+.btn-kecil.hapus {
+    background-color: #E53935;
+}
+
+.inline {
+    display: inline;
+}
+
+.pesan-error {
+    background-color: #FFEBEE;
+    color: #C62828;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* ===== Kalender bulanan ===== */
+.kepala-kalender {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.kepala-kalender h3 {
+    margin: 0;
+}
+
+.kalender {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.nama-hari {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #6B7A99;
+}
+
+.tanggal {
+    min-height: 82px;
+    background-color: #F6F3FF;
+    border-radius: 12px;
+    padding: 7px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.tanggal.hari-ini {
+    outline: 2px solid #7C4DFF;
+}
+
+.tanggal .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== Layar kecil (HP) ===== */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .statistik {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-bawah {
+        grid-template-columns: 1fr;
+    }
+}
