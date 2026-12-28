@@ -52,15 +52,21 @@ $halaman = "tugas";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Tugas</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="app.css">
 </head>
 <body>
 
     <?php include "sidebar.php"; ?>
 
     <main class="konten">
-        <h1>Daftar Tugas</h1>
-        <p class="sub">Warna baris dihitung otomatis dari deadline.</p>
+
+        <div class="judul-halaman">
+            <div>
+                <h1>Daftar Tugas</h1>
+                <p class="sub">Warna baris dihitung otomatis dari deadline.</p>
+            </div>
+            <img src="logo-icon.png" alt="Logo" class="logo-kanan">
+        </div>
 
         <div class="keterangan">
             <span class="kotak merah"></span> Tinggi / Terlambat (2 hari atau kurang)
@@ -69,7 +75,7 @@ $halaman = "tugas";
             <span class="kotak abu"></span> Selesai
         </div>
 
-        <div class="card">
+        <div class="card s-biru">
             <h3>Tambah Tugas</h3>
             <form method="POST" action="" class="form-tambah">
                 <input type="hidden" name="aksi" value="tambah">

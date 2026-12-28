@@ -56,17 +56,23 @@ $halaman = "jadwal";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jadwal Kuliah</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="app.css">
 </head>
 <body>
 
     <?php include "sidebar.php"; ?>
 
     <main class="konten">
-        <h1>Jadwal Kuliah</h1>
-        <p class="sub">Atur jadwal mata kuliah setiap minggu.</p>
 
-        <div class="card">
+        <div class="judul-halaman">
+            <div>
+                <h1>Jadwal Kuliah</h1>
+                <p class="sub">Atur jadwal mata kuliah setiap minggu.</p>
+            </div>
+            <img src="logo-icon.png" alt="Logo" class="logo-kanan">
+        </div>
+
+        <div class="card s-ungu">
             <h3>Tambah Jadwal</h3>
 
             <?php if ($error != "") { ?>
@@ -110,7 +116,7 @@ $halaman = "jadwal";
                         while ($j = mysqli_fetch_assoc($hasil)) {
                             $jumlah++;
                         ?>
-                        <tr>
+                        <tr class="baris-ungu">
                             <td><?php echo e($j["hari"]); ?></td>
                             <td><?php echo substr($j["mulai"], 0, 5) . " - " . substr($j["selesai"], 0, 5); ?></td>
                             <td><?php echo e($j["matkul"]); ?></td>

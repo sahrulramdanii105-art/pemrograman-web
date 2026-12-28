@@ -37,7 +37,7 @@ function hitungPrioritas($deadline) {
     }
 }
 
-// Warna badge sesuai prioritas
+// Warna sesuai prioritas
 function warnaPrioritas($prioritas) {
     if ($prioritas == "Rendah") {
         return "hijau";
@@ -46,4 +46,53 @@ function warnaPrioritas($prioritas) {
     } else {
         return "merah";
     }
+}
+
+// Tahap pengingat deadline: "6jam", "1hari", "2hari", atau "" kalau belum waktunya
+function tahapDeadline($deadline) {
+    $sisaJam = (strtotime($deadline) - time()) / 3600;
+
+    if ($sisaJam < 0) {
+        return "";
+    } elseif ($sisaJam <= 6) {
+        return "6jam";
+    } elseif ($sisaJam <= 24) {
+        return "1hari";
+    } elseif ($sisaJam <= 48) {
+        return "2hari";
+    } else {
+        return "";
+    }
+}
+
+// Teks untuk tiap tahap
+function labelTahap($tahap) {
+    if ($tahap == "6jam") {
+        return "6 jam terakhir";
+    } elseif ($tahap == "1hari") {
+        return "1 hari lagi";
+    } else {
+        return "2 hari lagi";
+    }
+}
+
+// Sisa waktu dalam kalimat, misalnya "1 hari 5 jam lagi"
+function sisaWaktu($deadline) {
+    $menit = (int) floor((strtotime($deadline) - time()) / 60);
+
+    if ($menit < 0) {
+        return "sudah lewat";
+    }
+    if ($menit < 60) {
+        return $menit . " menit lagi";
+    }
+
+    $jam = (int) floor($menit / 60);
+    if ($jam < 24) {
+        return $jam . " jam lagi";
+    }
+
+    $hari = (int) floor($jam / 24);
+    $sisaJam = $jam % 24;
+    return $hari . " hari " . $sisaJam . " jam lagi";
 }

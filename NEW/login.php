@@ -37,31 +37,51 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Pengingat Tugas & Kuliah</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tema.css">
 </head>
 <body>
     <div class="auth">
 
-        <!-- Kolom kiri: penjelasan -->
-        <div class="auth-info">
-            <h2>Jangan sampai ada tugas yang <span class="terang">terlewat.</span></h2>
-            <p>Satu tempat untuk semua tugas, deadline, dan jadwal kuliahmu.</p>
+        <!-- Kiri: kotak-kotak berwarna -->
+        <div class="auth-kiri">
+            <section class="kotak hero-kecil">
+                <p class="label">Selamat datang kembali</p>
+                <h2>Jangan sampai ada tugas yang <span class="terang">terlewat.</span></h2>
+                <p class="deskripsi">Satu tempat untuk semua tugas, deadline, dan jadwal kuliahmu.</p>
+            </section>
 
-            <ul class="poin">
-                <li>Catat tugas dan deadline dengan mudah</li>
-                <li>Prioritas berwarna, otomatis dari deadline</li>
-                <li>Jadwal kuliah hari ini langsung terlihat</li>
-                <li>Kalender bulanan untuk semua deadline</li>
-            </ul>
+            <div class="baris-dua">
+                <section class="kotak mini warna-biru">
+                    <h3>Daftar Tugas</h3>
+                    <div class="kisi">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i class="mr"></i><i></i><i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i class="ku"></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i><i></i><i class="hj"></i><i></i>
+                    </div>
+                </section>
+                <section class="kotak mini warna-ungu">
+                    <h3>Jadwal Kuliah</h3>
+                    <div class="kisi">
+                        <i class="pt"></i><i></i><i class="pt"></i><i></i><i class="pt"></i><i></i><i></i>
+                        <i></i><i class="pt"></i><i></i><i class="pt"></i><i></i><i></i><i></i>
+                        <i class="pt"></i><i></i><i></i><i class="pt"></i><i></i><i class="pt"></i><i></i>
+                        <i></i><i></i><i class="pt"></i><i></i><i class="pt"></i><i></i><i></i>
+                    </div>
+                </section>
+            </div>
         </div>
 
-        <!-- Kolom kanan: form login -->
-        <div class="auth-form">
+        <!-- Kanan: form login -->
+        <div class="kotak auth-form">
             <div class="kotak-form">
-                <a href="index.html" class="nama-form">Pengingat <span class="biru">Tugas</span> &amp; <span class="ungu">Kuliah</span></a>
+                <a href="index.html" class="merek-form">
+                    <img src="logo-icon.png" alt="Logo" class="logo-form">
+                    <span class="nama-situs">Pengingat <span class="biru">Tugas</span> &amp; <span class="ungu">Kuliah</span></span>
+                </a>
 
-                <h1>Selamat datang kembali</h1>
-                <p class="sub">Masuk untuk melihat tugas dan jadwalmu.</p>
+                <h1>Masuk ke akunmu</h1>
+                <p class="sub">Lihat tugas dan jadwalmu hari ini.</p>
 
                 <?php if ($error != "") { ?>
                     <div class="alert alert-error tampil"><?php echo e($error); ?></div>

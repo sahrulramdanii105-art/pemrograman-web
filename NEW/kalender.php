@@ -52,15 +52,21 @@ $halaman = "kalender";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kalender</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="app.css">
 </head>
 <body>
 
     <?php include "sidebar.php"; ?>
 
     <main class="konten">
-        <h1>Kalender</h1>
-        <p class="sub">Deadline tugas ditampilkan sesuai tanggalnya.</p>
+
+        <div class="judul-halaman">
+            <div>
+                <h1>Kalender</h1>
+                <p class="sub">Deadline tugas ditampilkan sesuai tanggalnya.</p>
+            </div>
+            <img src="logo-icon.png" alt="Logo" class="logo-kanan">
+        </div>
 
         <div class="card">
             <div class="kepala-kalender">

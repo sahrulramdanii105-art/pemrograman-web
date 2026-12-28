@@ -1,3 +1,7 @@
+/* =====================================================
+   tema.css : halaman depan, login, dan daftar
+   ===================================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -17,17 +21,9 @@ h1, h2, h3, p {
     margin: 0;
 }
 
-.biru {
-    color: #2196F3;
-}
-
-.ungu {
-    color: #7C4DFF;
-}
-
-.terang {
-    color: #B39DFF;
-}
+.biru   { color: #2196F3; }
+.ungu   { color: #7C4DFF; }
+.terang { color: #B39DFF; }
 
 /* ===== Tombol ===== */
 .btn {
@@ -67,17 +63,27 @@ h1, h2, h3, p {
     border-color: #5E35B1;
 }
 
-/* ===== Halaman depan: atas ===== */
+/* ===== Halaman depan: bagian atas ===== */
 .halaman {
     max-width: 1184px;
     margin: 0 auto;
-    padding: 30px 24px 40px;
+    padding: 24px 24px 40px;
 }
 
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.merek {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-kecil {
+    height: 42px;
 }
 
 .nama-situs {
@@ -90,15 +96,7 @@ h1, h2, h3, p {
     gap: 10px;
 }
 
-/* ===== Bento grid ===== */
-.bento {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(3, 190px);
-    gap: 16px;
-    margin-top: 28px;
-}
-
+/* ===== Kotak (dipakai di halaman depan dan login) ===== */
 .kotak {
     border-radius: 24px;
     padding: 24px;
@@ -122,7 +120,19 @@ h1, h2, h3, p {
     color: #777;
 }
 
-/* Posisi tiap kotak: grid-column dan grid-row */
+.warna-biru  { background-color: #2196F3; color: white; }
+.warna-ungu  { background-color: #7C4DFF; color: white; }
+.warna-hijau { background-color: #E8F5E9; color: #1B2A4A; }
+
+/* ===== Bento grid halaman depan ===== */
+.bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 190px);
+    gap: 16px;
+    margin-top: 28px;
+}
+
 .hero {
     grid-column: 1 / 3;
     grid-row: 1 / 3;
@@ -237,17 +247,18 @@ h1, h2, h3, p {
     border-radius: 50%;
 }
 
-.lampu .merah {
-    background-color: #E53935;
+.lampu.kecil {
+    margin: 14px 0 0;
 }
 
-.lampu .kuning {
-    background-color: #FDD835;
+.lampu.kecil span {
+    width: 34px;
+    height: 34px;
 }
 
-.lampu .hijau {
-    background-color: #43A047;
-}
+.lampu .merah  { background-color: #E53935; }
+.lampu .kuning { background-color: #FDD835; }
+.lampu .hijau  { background-color: #43A047; }
 
 /* Kalender mini: 7 kolom, tiap kotak kecil adalah satu tanggal */
 .kisi {
@@ -267,75 +278,71 @@ h1, h2, h3, p {
     background-color: #DCE9F7;
 }
 
-/* Warna kotak yang menonjol */
-.kisi i.mr {
-    background-color: #FFCDD2;
-}
+.kisi i.mr { background-color: #FFCDD2; }
+.kisi i.ku { background-color: #FFF9C4; }
+.kisi i.hj { background-color: #C8E6C9; }
+.kisi i.pt { background-color: white; }
+.kisi i.bi { background-color: #2196F3; }
+.kisi i.un { background-color: #7C4DFF; }
 
-.kisi i.ku {
-    background-color: #FFF9C4;
-}
-
-.kisi i.hj {
-    background-color: #C8E6C9;
-}
-
-.kisi i.pt {
-    background-color: white;
-}
-
-.kisi i.bi {
-    background-color: #2196F3;
-}
-
-.kisi i.un {
-    background-color: #7C4DFF;
-}
-
-/* ===== Halaman login & daftar (dua kolom) ===== */
+/* ===== Halaman login & daftar ===== */
 .auth {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
     min-height: 100vh;
 }
 
-.auth-info {
-    background: linear-gradient(160deg, #2196F3, #7C4DFF);
+.auth-kiri {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.hero-kecil {
+    flex: 1;
+    background-color: #1B2A4A;
     color: white;
-    padding: 50px;
+    padding: 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-.auth-info h2 {
-    font-size: 32px;
-    line-height: 1.25;
-    margin-bottom: 12px;
+.hero-kecil .label {
+    color: #B39DFF;
+    font-weight: bold;
 }
 
-.auth-info .terang {
-    color: #E1D5FF;
+.hero-kecil h2 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 12px 0;
 }
 
-.auth-info p {
+.hero-kecil .deskripsi {
     font-size: 16px;
-    line-height: 1.6;
-    opacity: 0.9;
+    line-height: 1.5;
+    opacity: 0.85;
 }
 
-.poin {
-    list-style: none;
-    padding: 0;
-    margin: 28px 0 0;
+.baris-dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
 }
 
-.poin li {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
-    padding: 13px 16px;
-    margin-bottom: 10px;
-    font-size: 15px;
+.mini {
+    min-height: 170px;
+}
+
+.mini h3 {
+    font-size: 18px;
+}
+
+.mini p {
+    margin-top: 6px;
 }
 
 .auth-form {
@@ -351,13 +358,20 @@ h1, h2, h3, p {
     margin: 0 auto;
 }
 
-.nama-form {
-    display: block;
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    color: #1B2A4A;
-    margin-bottom: 28px;
+.merek-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.logo-form {
+    height: 72px;
+}
+
+.merek-form .nama-situs {
+    font-size: 22px;
 }
 
 .kotak-form h1 {
@@ -477,11 +491,15 @@ button:hover {
         font-size: 17px;
     }
 
+    .logo-kecil {
+        height: 34px;
+    }
+
     .auth {
         grid-template-columns: 1fr;
     }
 
-    .auth-info {
+    .auth-kiri {
         display: none;
     }
 }

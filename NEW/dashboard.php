@@ -26,7 +26,7 @@ mysqli_stmt_bind_param($stmt, "i", $user_id);
 mysqli_stmt_execute($stmt);
 $hasil = mysqli_stmt_get_result($stmt);
 
-$semuaTugas  = [];
+$semuaTugas   = [];
 $belumSelesai = [];
 
 while ($t = mysqli_fetch_assoc($hasil)) {
@@ -36,9 +36,9 @@ while ($t = mysqli_fetch_assoc($hasil)) {
     }
 }
 
-$total          = count($semuaTugas);
-$jumlahBelum    = count($belumSelesai);
-$jumlahSelesai  = $total - $jumlahBelum;
+$total         = count($semuaTugas);
+$jumlahBelum   = count($belumSelesai);
+$jumlahSelesai = $total - $jumlahBelum;
 
 // ===== Jadwal hari ini =====
 $namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -47,11 +47,45 @@ $hariIni  = $namaHari[date("w")];
 $stmt = mysqli_prepare($conn, "SELECT * FROM jadwal WHERE user_id = ? AND hari = ? ORDER BY mulai ASC");
 mysqli_stmt_bind_param($stmt, "is", $user_id, $hariIni);
 mysqli_stmt_execute($stmt);
-$jadwalHariIni = mysqli_stmt_get_result($stmt);
+$hasilJadwal = mysqli_stmt_get_result($stmt);
+
+$daftarJadwal = [];
+while ($j = mysqli_fetch_assoc($hasilJadwal)) {
+    $daftarJadwal[] = $j;
+}
+
+// ===== Susun notifikasi =====
+$notifikasi = [];
+
+if (count($daftarJadwal) > 0) {
+    $teks = "";
+    foreach ($daftarJadwal as $j) {
+        $teks .= substr($j["mulai"], 0, 5) . " " . $j["matkul"] . " (" . $j["ruang"] . "), ";
+    }
+    $notifikasi[] = ["kelas" => "notif-ungu", "teks" => "Kuliah hari ini: " . rtrim($teks, ", ")];
+}
+
+foreach ($belumSelesai as $t) {
+    $sisaJam = (strtotime($t["deadline"]) - time()) / 3600;
+
+    if ($sisaJam < 0) {
+        $notifikasi[] = ["kelas" => "notif-merah", "teks" => "Terlambat: " . $t["nama"] . " (" . $t["matkul"] . ")"];
+    } else {
+        $tahap = tahapDeadline($t["deadline"]);
+        if ($tahap != "") {
+            if ($tahap == "2hari") {
+                $kelas = "notif-kuning";
+            } else {
+                $kelas = "notif-merah";
+            }
+            $notifikasi[] = ["kelas" => $kelas, "teks" => "Deadline " . labelTahap($tahap) . ": " . $t["nama"] . " (" . $t["matkul"] . "), " . sisaWaktu($t["deadline"])];
+        }
+    }
+}
 
 // ===== Kalender mingguan (Senin - Minggu minggu ini) =====
-$namaPendek   = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
-$posisiHariIni = (int) date("N") - 1;                       // 0 = Senin
+$namaPendek    = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+$posisiHariIni = (int) date("N") - 1;   // 0 = Senin
 $senin = strtotime("-" . $posisiHariIni . " days", strtotime(date("Y-m-d")));
 
 $halaman = "dashboard";
@@ -62,34 +96,55 @@ $halaman = "dashboard";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="app.css">
 </head>
 <body>
 
     <?php include "sidebar.php"; ?>
 
     <main class="konten">
-        <h1>Selamat <?php echo $waktu . ", " . e($nama); ?>!</h1>
-        <p class="sub">Semoga hari ini berjalan lancar dan tugas-tugasnya selesai.</p>
+
+        <!-- Judul halaman: sapaan di kiri, logo di kanan -->
+        <div class="judul-halaman">
+            <div>
+                <h1>Selamat <?php echo $waktu . ", " . e($nama); ?>!</h1>
+                <p class="sub">Semoga hari ini berjalan lancar dan tugas-tugasnya selesai.</p>
+            </div>
+            <img src="logo-icon.png" alt="Logo" class="logo-kanan">
+        </div>
+
+        <!-- Notifikasi -->
+        <div class="card notif">
+            <h3>🔔 Notifikasi</h3>
+            <?php
+            if (count($notifikasi) == 0) {
+                echo "<p class='kosong'>Tidak ada notifikasi. Semua aman.</p>";
+            }
+
+            foreach ($notifikasi as $n) {
+                echo "<div class='notif-item " . $n["kelas"] . "'>" . e($n["teks"]) . "</div>";
+            }
+            ?>
+        </div>
 
         <!-- Kotak statistik -->
         <section class="statistik">
-            <div class="card">
+            <div class="card s-biru">
                 <span class="ikon">📋</span>
                 <p>Total Tugas</p>
                 <h2><?php echo $total; ?></h2>
             </div>
-            <div class="card">
+            <div class="card s-ungu">
                 <span class="ikon">⏰</span>
                 <p>Belum Selesai</p>
                 <h2><?php echo $jumlahBelum; ?></h2>
             </div>
-            <div class="card">
+            <div class="card s-hijau">
                 <span class="ikon">✅</span>
                 <p>Selesai</p>
                 <h2><?php echo $jumlahSelesai; ?></h2>
             </div>
-            <div class="card">
+            <div class="card s-navy">
                 <span class="ikon">📅</span>
                 <p>Deadline Terdekat</p>
                 <h2>
@@ -147,15 +202,14 @@ $halaman = "dashboard";
 
             <div class="kolom-kanan">
                 <!-- Jadwal hari ini -->
-                <div class="card">
+                <div class="card s-ungu-muda">
                     <div class="judul-card">
                         <h3>🗓️ Jadwal Hari Ini</h3>
                         <a href="jadwal.php">Lihat Semua ›</a>
                     </div>
                     <?php
-                    $adaJadwal = false;
-                    while ($j = mysqli_fetch_assoc($jadwalHariIni)) {
-                        $adaJadwal = true;
+                    $adaJadwal = (count($daftarJadwal) > 0);
+                    foreach ($daftarJadwal as $j) {
                     ?>
                     <div class="jadwal">
                         <p class="jam"><?php echo substr($j["mulai"], 0, 5) . " - " . substr($j["selesai"], 0, 5); ?></p>
@@ -166,7 +220,7 @@ $halaman = "dashboard";
                     }
 
                     if (!$adaJadwal) {
-                        echo "<p class='sub'>Tidak ada kuliah hari ini.</p>";
+                        echo "<p class='kosong'>Tidak ada kuliah hari ini.</p>";
                     }
                     ?>
                 </div>

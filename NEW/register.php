@@ -2,6 +2,7 @@
 session_start();
 require "koneksi.php";
 require "fungsi.php";
+require "wa.php";
 
 $error = "";
 $sukses = "";
@@ -9,13 +10,16 @@ $sukses = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama       = trim($_POST["nama"]);
     $email      = trim($_POST["email"]);
+    $no_wa      = normalisasiNomor($_POST["no_wa"]);
     $password   = $_POST["password"];
     $konfirmasi = $_POST["konfirmasi"];
 
-    if ($nama == "" || $email == "" || $password == "" || $konfirmasi == "") {
+    if ($nama == "" || $email == "" || $no_wa == "" || $password == "" || $konfirmasi == "") {
         $error = "Semua kolom wajib diisi.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Format email tidak valid.";
+    } elseif (!preg_match("/^62[0-9]{8,13}$/", $no_wa)) {
+        $error = "Nomor WhatsApp tidak valid. Contoh: 081234567890";
     } elseif (strlen($password) < 6) {
         $error = "Password minimal 6 karakter.";
     } elseif ($password != $konfirmasi) {
@@ -33,8 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Password disimpan dalam bentuk hash, bukan teks asli
             $hash = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmt = mysqli_prepare($conn, "INSERT INTO users (nama, email, password) VALUES (?, ?, ?)");
-            mysqli_stmt_bind_param($stmt, "sss", $nama, $email, $hash);
+            $stmt = mysqli_prepare($conn, "INSERT INTO users (nama, email, no_wa, password) VALUES (?, ?, ?, ?)");
+            mysqli_stmt_bind_param($stmt, "ssss", $nama, $email, $no_wa, $hash);
             mysqli_stmt_execute($stmt);
 
             $sukses = "Akun berhasil dibuat. Silakan login.";
@@ -48,30 +52,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar | Pengingat Tugas & Kuliah</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tema.css">
 </head>
 <body>
     <div class="auth">
 
-        <!-- Kolom kiri: penjelasan -->
-        <div class="auth-info">
-            <h2>Mulai atur kuliahmu <span class="terang">hari ini.</span></h2>
-            <p>Buat akun gratis dan semua tugas serta jadwalmu tersimpan rapi.</p>
+        <!-- Kiri: kotak-kotak berwarna -->
+        <div class="auth-kiri">
+            <section class="kotak hero-kecil">
+                <p class="label">Gratis untuk mahasiswa</p>
+                <h2>Mulai atur kuliahmu <span class="terang">hari ini.</span></h2>
+                <p class="deskripsi">Buat akun, lalu semua tugas dan jadwalmu tersimpan rapi. Pengingat dikirim langsung ke WhatsApp.</p>
+            </section>
 
-            <ul class="poin">
-                <li>Tandai tugas selesai dengan satu klik</li>
-                <li>Password disimpan dalam bentuk terenkripsi</li>
-                <li>Data tiap akun terpisah dan pribadi</li>
-            </ul>
+            <div class="baris-dua">
+                <section class="kotak mini warna-hijau">
+                    <h3>Beres? Tinggal klik.</h3>
+                    <p>Tugas jadi abu-abu, hati jadi tenang.</p>
+                </section>
+                <section class="kotak mini warna-ungu">
+                    <h3>Prioritas otomatis</h3>
+                    <div class="lampu kecil">
+                        <span class="merah"></span>
+                        <span class="kuning"></span>
+                        <span class="hijau"></span>
+                    </div>
+                </section>
+            </div>
         </div>
 
-        <!-- Kolom kanan: form daftar -->
-        <div class="auth-form">
+        <!-- Kanan: form daftar -->
+        <div class="kotak auth-form">
             <div class="kotak-form">
-                <a href="index.html" class="nama-form">Pengingat <span class="biru">Tugas</span> &amp; <span class="ungu">Kuliah</span></a>
+                <a href="index.html" class="merek-form">
+                    <img src="logo-icon.png" alt="Logo" class="logo-form">
+                    <span class="nama-situs">Pengingat <span class="biru">Tugas</span> &amp; <span class="ungu">Kuliah</span></span>
+                </a>
 
                 <h1>Buat akun baru</h1>
-                <p class="sub">Isi data di bawah untuk mulai memakai aplikasi.</p>
+                <p class="sub">Isi data di bawah untuk mulai.</p>
 
                 <?php if ($error != "") { ?>
                     <div class="alert alert-error tampil"><?php echo e($error); ?></div>
@@ -87,6 +106,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" placeholder="nama@email.com">
+
+                    <label for="no_wa">Nomor WhatsApp</label>
+                    <input type="text" id="no_wa" name="no_wa" placeholder="081234567890">
 
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" placeholder="Minimal 6 karakter">
